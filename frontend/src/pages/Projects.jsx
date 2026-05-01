@@ -68,34 +68,56 @@ const Projects = () => {
     };
 
     return (
-        <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-                <h1>Projects</h1>
-                {user?.role === 'ROLE_ADMIN' && (
+        <div className="projects-wrapper">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '3rem' }}>
+                <div>
+                    <h1 style={{ fontSize: '2rem', fontWeight: 800, letterSpacing: '-0.025em' }}>Workspaces</h1>
+                    <p style={{ color: 'var(--text-muted)', marginTop: '0.25rem' }}>Manage your team projects and collaborations.</p>
+                </div>
+                {user?.role === 'ADMIN' && (
                     <button className="btn btn-primary" onClick={() => setShowProjectModal(true)}>
-                        <Plus size={18} style={{ marginRight: '0.5rem' }} /> Create Project
+                        <Plus size={18} /> New Project
                     </button>
                 )}
             </div>
 
             <div className="stat-grid">
                 {projects.map(project => (
-                    <div key={project.id} className="card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                        <div>
-                            <Folder style={{ color: 'var(--primary)', marginBottom: '1rem' }} />
-                            <h3>{project.name}</h3>
-                            <p style={{ color: 'var(--text-muted)', margin: '0.5rem 0' }}>{project.description}</p>
-                            <div style={{ marginTop: '1rem', fontSize: '0.875rem' }}>
-                                Admin: {project.admin?.username}
+                    <div key={project.id} className="card project-card" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+                        <div style={{ flex: 1 }}>
+                            <div style={{ 
+                                background: 'rgba(245, 158, 11, 0.1)', 
+                                width: '40px', 
+                                height: '40px', 
+                                borderRadius: '10px', 
+                                display: 'flex', 
+                                alignItems: 'center', 
+                                justifyContent: 'center',
+                                color: 'var(--primary)',
+                                marginBottom: '1.5rem'
+                            }}>
+                                <Folder size={20} />
+                            </div>
+                            <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.75rem' }}>{project.name}</h3>
+                            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: '1.5', marginBottom: '1.5rem' }}>
+                                {project.description || 'No description provided for this project.'}
+                            </p>
+                            
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                                <div style={{ width: '24px', height: '24px', borderRadius: '50%', background: 'var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem' }}>
+                                    {project.admin?.username?.charAt(0).toUpperCase()}
+                                </div>
+                                <span>Lead: {project.admin?.username}</span>
                             </div>
                         </div>
-                        {user?.role === 'ROLE_ADMIN' && (
+                        
+                        {user?.role === 'ADMIN' && (
                             <button 
                                 className="btn btn-outline" 
-                                style={{ marginTop: '1.5rem', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                                style={{ marginTop: '2rem', width: '100%', fontSize: '0.85rem' }}
                                 onClick={() => { setSelectedProjectId(project.id); setShowTaskModal(true); }}
                             >
-                                <UserPlus size={16} style={{ marginRight: '0.5rem' }} /> Add Task
+                                <Plus size={16} /> Assign Task
                             </button>
                         )}
                     </div>

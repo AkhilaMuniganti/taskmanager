@@ -32,54 +32,66 @@ const Tasks = () => {
     };
 
     return (
-        <div>
-            <div style={{ marginBottom: '2rem' }}>
-                <h1>My Tasks</h1>
-                <p style={{ color: 'var(--text-muted)' }}>Tasks assigned to you.</p>
-            </div>
+        <div className="tasks-wrapper">
+            <header style={{ marginBottom: '3rem' }}>
+                <h1 style={{ fontSize: '2rem', fontWeight: 800, letterSpacing: '-0.025em' }}>My Tasks</h1>
+                <p style={{ color: 'var(--text-muted)', marginTop: '0.25rem' }}>Organize and update your assigned responsibilities.</p>
+            </header>
 
-            <div className="card table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Title</th>
-                            <th>Project</th>
-                            <th>Due Date</th>
-                            <th>Status</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {tasks.map(task => (
-                            <tr key={task.id}>
-                                <td>
-                                    <div style={{ fontWeight: 600 }}>{task.title}</div>
-                                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{task.description}</div>
-                                </td>
-                                <td>{task.project?.name}</td>
-                                <td>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.875rem' }}>
-                                        <Calendar size={14} /> {task.dueDate || 'No date'}
-                                    </div>
-                                </td>
-                                <td>{getStatusBadge(task.status, task.dueDate)}</td>
-                                <td>
-                                    <select 
-                                        className="form-input" 
-                                        style={{ padding: '0.25rem', width: 'auto' }}
-                                        value={task.status}
-                                        onChange={(e) => updateStatus(task.id, e.target.value)}
-                                    >
-                                        <option value="PENDING">Pending</option>
-                                        <option value="IN_PROGRESS">In Progress</option>
-                                        <option value="COMPLETED">Completed</option>
-                                    </select>
-                                </td>
+            <div className="card" style={{ padding: '0', overflow: 'hidden' }}>
+                <div className="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Task Detail</th>
+                                <th>Project</th>
+                                <th>Timeline</th>
+                                <th>Current Status</th>
+                                <th style={{ textAlign: 'right' }}>Update</th>
                             </tr>
-                        ))}
-                    </tbody>
-                </table>
-                {tasks.length === 0 && <p style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)' }}>No tasks found.</p>}
+                        </thead>
+                        <tbody>
+                            {tasks.map(task => (
+                                <tr key={task.id}>
+                                    <td>
+                                        <div style={{ fontWeight: 600, color: 'var(--text-main)' }}>{task.title}</div>
+                                        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>{task.description}</div>
+                                    </td>
+                                    <td>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                            <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--primary)' }}></div>
+                                            {task.project?.name}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                                            <Calendar size={14} /> {task.dueDate ? new Date(task.dueDate).toLocaleDateString() : 'No deadline'}
+                                        </div>
+                                    </td>
+                                    <td>{getStatusBadge(task.status, task.dueDate)}</td>
+                                    <td style={{ textAlign: 'right' }}>
+                                        <select 
+                                            className="form-input" 
+                                            style={{ padding: '0.4rem', width: 'auto', fontSize: '0.85rem', background: 'rgba(0,0,0,0.2)' }}
+                                            value={task.status}
+                                            onChange={(e) => updateStatus(task.id, e.target.value)}
+                                        >
+                                            <option value="PENDING">Pending</option>
+                                            <option value="IN_PROGRESS">In Progress</option>
+                                            <option value="COMPLETED">Completed</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                    {tasks.length === 0 && (
+                        <div style={{ textAlign: 'center', padding: '4rem', color: 'var(--text-muted)' }}>
+                            <Tag size={48} style={{ opacity: 0.1, marginBottom: '1.5rem' }} />
+                            <p>You have no tasks assigned yet.</p>
+                        </div>
+                    )}
+                </div>
             </div>
         </div>
     );
